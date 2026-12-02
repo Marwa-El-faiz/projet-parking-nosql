@@ -1,2 +1,10 @@
+<<<<<<< HEAD
 redis
 pytest
+=======
+pymongo>=4.6
+redis>=5.0
+cassandra-driver>=3.29
+python-dotenv>=1.0
+pytest>=8.0
+>>>>>>> origin/main

@@ -1,2 +1,8 @@
 __pycache__/
+<<<<<<< HEAD
 .pytest_cache/
+=======
+*.pyc
+.env
+.venv/
+>>>>>>> origin/main
