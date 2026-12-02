@@ -1,8 +1,5 @@
-__pycache__/
-<<<<<<< HEAD
+﻿__pycache__/
 .pytest_cache/
-=======
 *.pyc
 .env
 .venv/
->>>>>>> origin/main
