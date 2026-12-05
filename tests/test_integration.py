@@ -39,6 +39,8 @@ def _abonne_valide(type_ab):
     from datetime import datetime, timezone
     d = mongo_repo._db().abonnes.find_one(
         {"type_abonnement": type_ab, "date_fin": {"$gte": datetime.now(timezone.utc)}})
+    if d is None:
+        pytest.skip("aucun abonné valide en base")
     return d["plaque"], d["parking_id"]
 
 
