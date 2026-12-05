@@ -107,7 +107,8 @@ def test_panne_redis_reconstruction():
     parking_service.entree("33333-C-3", "P2")           # au moins un présent
     presents = cassandra_repo.dernieres_entrees()
     redis_repo.r().flushall()
-    redis_repo.rebuild_depuis(presents)
+    capacites = {p["id"]: p["nb_places"] for p in mongo_repo.list_parkings()}
+    redis_repo.rebuild_depuis(presents, capacites)
     attendu = Counter(e["parking_id"] for e in presents)
     for p in mongo_repo.list_parkings():
         assert redis_repo.get_libres(p["id"]) == p["nb_places"] - attendu.get(p["id"], 0)
