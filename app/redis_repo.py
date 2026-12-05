@@ -15,19 +15,15 @@ from datetime import datetime, timezone
 
 import redis
 
+from app.errors import ParkingComplet, VehiculeAbsent, VehiculeDejaPresent
+
 CANAL_ALERTES = "alertes:parking_complet"
 
 
-class ParkingComplet(Exception):
-    pass
 
 
-class VehiculeDejaPresent(Exception):
-    pass
 
 
-class VehiculeAbsent(Exception):
-    pass
 
 
 # --------------------------------------------------------------------------- client

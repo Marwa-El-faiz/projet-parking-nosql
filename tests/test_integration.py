@@ -52,7 +52,7 @@ def test_entree_sortie_non_abonne():
     avant = redis_repo.get_libres("P1")
     r = parking_service.entree(PLAQUE_STD, "P1")
     assert redis_repo.get_libres("P1") == avant - 1
-    assert redis_repo.get_place_de(PLAQUE_STD) == f"P1:{r['place']}"
+    assert tuple(redis_repo.get_place_de(PLAQUE_STD)) == ("P1", r["place"])
     assert cassandra_repo.dernier_mouvement(PLAQUE_STD).type == "ENTREE"
     recu = parking_service.sortie(PLAQUE_STD)
     assert recu["duree_minutes"] >= 1
@@ -89,7 +89,7 @@ def test_abonne_mensuel_gratuit():
 
 def test_parking_complet_et_alerte():
     pid, nb = "P5", mongo_repo.get_parking("P5")["nb_places"]
-    pubsub = redis_repo.r().pubsub()
+    pubsub = redis_repo.get_client().pubsub()
     pubsub.subscribe(config.CHANNEL_ALERTES)
     pubsub.get_message(timeout=1)                       # confirmation d'abonnement
     for i in range(nb):
@@ -106,7 +106,7 @@ def test_parking_complet_et_alerte():
 def test_panne_redis_reconstruction():
     parking_service.entree("33333-C-3", "P2")           # au moins un présent
     presents = cassandra_repo.dernieres_entrees()
-    redis_repo.r().flushall()
+    redis_repo.get_client().flushall()
     capacites = {p["id"]: p["nb_places"] for p in mongo_repo.list_parkings()}
     redis_repo.rebuild_depuis(presents, capacites)
     attendu = Counter(e["parking_id"] for e in presents)

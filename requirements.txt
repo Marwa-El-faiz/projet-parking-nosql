@@ -3,3 +3,4 @@ redis>=5.0
 cassandra-driver>=3.29
 python-dotenv>=1.0
 pytest>=8.0
+pyasyncore>=1.0.2

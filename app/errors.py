@@ -22,7 +22,7 @@ class VehiculeAbsent(ParkingError):
     code = "VEHICULE_ABSENT"
 
 
-class IncoherenceDuree(ParkingError):
+class IncoherenceDuree(ParkingError, ValueError):
     code = "DUREE_INCOHERENTE"
 
 
