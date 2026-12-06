@@ -106,10 +106,11 @@ def test_parking_complet_et_alerte():
 
 
 def test_panne_redis_reconstruction():
+    capacites = {p["id"]: p["nb_places"] for p in mongo_repo.list_parkings()}
+    redis_repo.rebuild_depuis(cassandra_repo.dernieres_entrees(), capacites)   # Redis = reflet de Cassandra
     parking_service.entree("33333-C-3", "P2")           # au moins un présent
     presents = cassandra_repo.dernieres_entrees()
     redis_repo.get_client().flushall()
-    capacites = {p["id"]: p["nb_places"] for p in mongo_repo.list_parkings()}
     redis_repo.rebuild_depuis(presents, capacites)
     attendu = Counter(e["parking_id"] for e in presents)
     for p in mongo_repo.list_parkings():
